@@ -45,36 +45,40 @@ const AddNewProduct = async (req, res) => {
 
 const GetSingleProduct = async (req, res) => {
     try {
-        const {productid} = req.params;
+
+        const { productid } = req.params;
+
         if (!productid) {
-           return  res.status(400).json({
+            return res.status(400).json({
                 success: false,
-                message: "product ID is missing"
-            })
+                message: "Product ID is missing"
+            });
         }
+
         const product = await productModel.findById(productid);
+
         if (!product) {
-            res.status(404).json({
+            return res.status(404).json({
                 success: false,
-                message: "product with this id not found"
-            })
+                message: "Product not found"
+            });
         }
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
-            message: "product found",
+            message: "Product fetched successfully",
             data: product
-
-        })
-
+        });
 
     } catch (error) {
-        res.status(400).json({
+
+        return res.status(500).json({
             success: false,
-            message: error.message || "failed to get product"
-        })
+            message: error.message || "Failed to fetch product"
+        });
+
     }
-}
+};
 const GetProductByCategory = async (req, res) => {
     try {
         const { category } = req.params;

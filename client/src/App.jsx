@@ -17,6 +17,7 @@ import Ball from './Components/Products/Ball'
 import Bat from './Components/Products/Bat'
 import Cart from './Components/Cart'
 import Login from './Components/Login'
+import ProductDetails from './Components/ProductDetails'
 
 import Account from './Components/User/Account'
 import Upload from './Components/Upload'
@@ -57,6 +58,7 @@ import AllCategories from './Components/AllCategories'
 const router = createBrowserRouter(
   [{
     path: "/", element: <Layout />, children: [
+      { path: "/product/:productid", element: <ProductDetails /> },
       { path: '/', element: <Home /> },
       { path: "/Bat", element: <Bat />, },
       { path: "/Login", element: <Login /> },

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import './Topselling.css';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import {
   addtocartAction,
   fetchcartproductAction,
@@ -27,6 +28,7 @@ function Topselling() {
   );
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
     dispatch(fetchProductAction());
@@ -73,9 +75,8 @@ function Topselling() {
               <div className="card">
 
                 <i
-                  className={`whishlisticon fa-heart ${
-                    inwishlist ? 'fa-solid' : 'fa-regular'
-                  }`}
+                  className={`whishlisticon fa-heart ${inwishlist ? 'fa-solid' : 'fa-regular'
+                    }`}
                   onClick={() => toggleWishlist(product._id)}
                   style={{ color: inwishlist ? 'red' : '#ccc' }}
                 ></i>
@@ -84,10 +85,16 @@ function Topselling() {
                   src={product.thumbnail}
                   className="card-img-top"
                   alt={product.title}
+                  onClick={() => navigate(`/product/${product._id}`)}
                 />
 
                 <div className="card-body">
-                  <p className="title">{product.title}</p>
+                  <p
+                    className="title"
+                    onClick={() => navigate(`/product/${product._id}`)}
+                  >
+                    {product.title}
+                  </p>c
 
                   <div className="prices">
                     <span className="dis">₹ {product.price}</span>
@@ -110,7 +117,7 @@ function Topselling() {
           );
         })}
       </Swiper>
-     
+
     </div>
   );
 }
