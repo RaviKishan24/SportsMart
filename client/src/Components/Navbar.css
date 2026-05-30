@@ -17,6 +17,26 @@
   width: 70px;
   border-radius: 50%;
 }
+.logoName{
+  color: white;
+  margin: 0;
+  text-decoration: none;
+}
+.Nav a{
+  text-decoration: none;
+}
+.logo-link{
+  text-decoration: none;
+}
+
+.logo-link:hover{
+  text-decoration: none;
+}
+
+.logoName{
+  color: white;
+  margin: 0;
+}
 
 .navbar-brand {
   height: auto;

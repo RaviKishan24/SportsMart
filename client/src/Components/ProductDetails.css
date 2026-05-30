@@ -2,13 +2,13 @@
     width: 100%;
     min-height: 100vh;
     background: #f5f7fa;
-    padding: 40px 5%;
+    padding: 15px 20px;
 }
 
 /* MAIN PRODUCT SECTION */
 
 .product-details {
-    max-width: 1400px;
+    max-width:100%;
     margin: auto;
     display: flex;
     gap: 60px;
@@ -32,13 +32,13 @@
 
 .product-main-image {
     width: 100%;
-    max-height: 550px;
+    max-height: 350px;
     object-fit: contain;
     transition: 0.4s;
 }
 
 .product-main-image:hover {
-    transform: scale(1.05);
+    transform: scale(1.1);
 }
 
 /* RIGHT CONTENT SECTION */
