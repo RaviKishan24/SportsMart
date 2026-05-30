@@ -18,7 +18,7 @@ export const fetchSingleProductAction =
     try {
 
       const response = await axios.get(
-        `http://localhost:7000/Product/${productid}`
+        `https://sportsmart-ag6m.onrender.com/Product/${productid}`
       );
 
       if (response.data.success) {
