@@ -24,7 +24,7 @@ server.use(express.json());
 server.use(cookieParser());
 
 server.use(cors({
-    origin: "https://sportsmart.netlify.app/",
+    origin: "https://sportsmart.netlify.app",
     credentials: true,
 }))
 
