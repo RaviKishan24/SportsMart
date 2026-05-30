@@ -15,7 +15,8 @@ const server = express();
 const PORT = process.env.PORT || 7000;
 
 connectDB()
-app.get("/", (req, res) => {
+
+server.get("/", (req, res) => {
     res.send("Backend is running");
 });
 
