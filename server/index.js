@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
-const {  connectDB} = require('./sprtsdatabase');
+const { connectDB } = require('./sprtsdatabase');
 
 
 const { UserRouter, router } = require("./routes/user");
@@ -15,12 +15,15 @@ const server = express();
 const PORT = process.env.PORT || 7000;
 
 connectDB()
+app.get("/", (req, res) => {
+    res.send("Backend is running");
+});
 
 server.use(express.json());
 server.use(cookieParser());
 
 server.use(cors({
-    origin: "http://localhost:5173",
+    origin: "https://sportsmart.netlify.app/",
     credentials: true,
 }))
 
@@ -30,7 +33,7 @@ server.use('/Cart', cartRouter)
 server.use('/Admin', adminRouter)
 server.use('/api', router)
 server.use('/adminApi', admin)
-server.use("/orders",orderRouter)
+server.use("/orders", orderRouter)
 
 server.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`)
