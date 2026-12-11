@@ -1,5 +1,62 @@
-.crousle img{
+
+.crousle {
   width: 100%;
-  height: 350px;
+  box-sizing: border-box;
+}
+
+.crousle .swiper {
+  width: 100%;
+}
+
+
+.crousle img {
+  width: 100%;
+  height: auto;              
+  aspect-ratio: 4 / 3;      
   object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.crousle .swiper-button-next,
+.crousle .swiper-button-prev {
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+}
+
+.crousle .swiper-button-next::after,
+.crousle .swiper-button-prev::after {
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .crousle {
+    padding: 12px 24px;
+  }
+  .crousle img {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+  }
+  .crousle .swiper-button-next,
+  .crousle .swiper-button-prev {
+    width: 44px;
+    height: 44px;
+  }
+  .crousle .swiper-button-next::after,
+  .crousle .swiper-button-prev::after {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crousle {
+    padding: 16px 40px;
+  }
+  .crousle img {
+    aspect-ratio: 16 / 9;
+    height: 350px;      
+  }
 }

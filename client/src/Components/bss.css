@@ -1,8 +1,10 @@
+
 .budget-shop-container {
-  height: auto;
   width: 100%;
+  height: auto;
   padding: 50px 20px;
   text-align: center;
+  box-sizing: border-box;
 }
 
 .budget-shop-heading {
@@ -10,6 +12,7 @@
   margin-bottom: 30px;
   font-weight: 600;
 }
+
 
 .budget-shop-grid {
   display: grid;
@@ -21,56 +24,120 @@
 
 
 .budget-card {
-  height: auto;
-  width: 100%;
   position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 12px;
-  aspect-ratio: 1 / 1; 
-
+  border-radius: 16px;
+  display: block;
 }
 
 
 .budget-card img {
-  border-radius: 20px;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.4s ease;
+  display: block;
 }
-
 
 .budget-card:hover img {
   transform: scale(1.05);
 }
 
-
 .overlay {
   position: absolute;
   bottom: 0;
+  left: 0;
   width: 100%;
   padding: 10px;
   background: rgba(0, 0, 0, 0.5);
-  color: white;
+  color: #fff;
   text-align: center;
   opacity: 0;
-  transition: 0.3s ease;
+  visibility: hidden;            
+  z-index: 2;                
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-sizing: border-box;
 }
 
 .budget-card:hover .overlay {
   opacity: 1;
+  visibility: visible;
 }
 
+
+@media (hover: none) {
+  .budget-card .overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+}
 
 @media (max-width: 992px) {
   .budget-shop-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .budget-shop-container {
+    padding: 40px 18px;
+  }
+
+  .budget-shop-heading {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .budget-shop-container {
+    padding: 24px 20px;
+  }
+
+  .budget-shop-heading {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .budget-shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .budget-card {
+    aspect-ratio: 3 / 4;
+    max-width: 160px;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+
+  .budget-card img {
+    border-radius: 10px;
+  }
+
+  .overlay {
+    font-size: 11px;
+    padding: 5px;
   }
 }
 
 
-@media (max-width: 600px) {
+@media (max-width: 360px) {
+  .budget-shop-container {
+    padding: 20px 16px;
+  }
+
   .budget-shop-grid {
-    grid-template-columns: 1fr;
+    max-width: 280px;
+    gap: 8px;
+  }
+
+  .budget-card {
+    aspect-ratio: 3 / 4;
+    max-width: 135px;
   }
 }
