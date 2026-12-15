@@ -9,12 +9,14 @@ import {
     GET_USER_REQUEST, GET_USER_SUCCESS, GET_USER_FAILURE,
     ADD_ADDRESS_REQUEST, ADD_ADDRESS_SUCCESS, ADD_ADDRESS_FAILURE,
     GET_ADDRESS_REQUEST, GET_ADDRESS_SUCCESS, GET_ADDRESS_FAILURE,
-    PLACE_ORDER_REQUEST, PLACE_ORDER_SUCCESS, PLACE_ORDER_FAILURE
+    PLACE_ORDER_REQUEST, PLACE_ORDER_SUCCESS, PLACE_ORDER_FAILURE,
+    NEW_OTP_GENERATE_FAILURE,NEW_OTP_GENERATE_REQUEST,NEW_OTP_GENERATE_SUCCESS,RESET_USER_FLAGS
 } from '../constants/user';
 
 import axios from "axios"
 axios.defaults.withCredentials = true;
 import { toast } from 'sonner';
+import api from '../../config/axiosConfig'
 
 
 
@@ -22,7 +24,7 @@ import { toast } from 'sonner';
 export const registerUserAction = (formData, navigate) => async (dispatch) => {
     dispatch({ type: REGISTER_USER_REQUEST })
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/SignUp", formData);
+         const response = await api.post('/Auth/SignUp', formData)
         if (response.data.success) {
             dispatch({ type: REGISTER_USER_SUCCESS, payload: response.data.data });
             navigate("/otp-verification")
@@ -35,7 +37,7 @@ export const registerUserAction = (formData, navigate) => async (dispatch) => {
     } catch (error) {
         dispatch({
             type: REGISTER_USER_FAILURE,
-            payload: error.response?.data.message || error.message,
+            payload: error.response?.data?.message || error.message,
         })
 
     }
@@ -46,7 +48,7 @@ export const registerUserAction = (formData, navigate) => async (dispatch) => {
 export const otpVerifiactionAction = (formData, navigate) => async (dispatch) => {
     dispatch({ type: OTP_VERIFICATION_REQUEST })
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/otpVerification", formData);
+          const response = await api.post('/Auth/otpVerification', formData)
         if (response.data.success) {
             dispatch({ type: OTP_VERIFICATION_SUCCESS, payload: response.data.data });
             navigate("/Login")
@@ -61,7 +63,7 @@ export const otpVerifiactionAction = (formData, navigate) => async (dispatch) =>
     } catch (error) {
         dispatch({
             type: OTP_VERIFICATION_FAILURE,
-            payload: error.response?.data.message || error.response.data.message,
+            payload: error.response?.data?.message || error.message,
         })
     }
 };
@@ -70,7 +72,7 @@ export const otpVerifiactionAction = (formData, navigate) => async (dispatch) =>
 export const resendOtpAction = (email) => async (dispatch) => {
     dispatch({ type: NEW_OTP_GENERATE_REQUEST })
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/resend-otp", { email });
+          const response = await api.post('/Auth/resend-otp', { email })
         console.log("response is ", response)
         if (response.data.success) {
             dispatch({ type: NEW_OTP_GENERATE_SUCCESS, payload: response.data.data })
@@ -91,7 +93,7 @@ export const resendOtpAction = (email) => async (dispatch) => {
 export const LoginAction = (formData, navigate) => async (dispatch) => {
     dispatch({ type: LOGIN_USER_REQUEST })
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/login", formData);
+           const response = await api.post('/Auth/login', formData)
         if (response.data.success) {
             dispatch({ type: LOGIN_USER_SUCCESS, payload: response.data.data });
 
@@ -114,7 +116,7 @@ export const LoginAction = (formData, navigate) => async (dispatch) => {
     export const logoutAction = (navigate) => async (dispatch) => {
         dispatch({ type: LOGOUT_USER_REQUEST })
         try {
-            const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/logout");
+              const response = await api.post('/Auth/logout')
             if (response.data.success) {
                 dispatch({ type: LOGOUT_USER_SUCCESS, payload: response.data.data })
                 toast.success(response.data.message)
@@ -136,7 +138,7 @@ export const LoginAction = (formData, navigate) => async (dispatch) => {
 export const sendotpAction = (email) => async (dispatch) => {
     dispatch({ type: SEND_OTP_REQUEST })
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/password-Change", { email })
+     const response = await api.post('/password-Change', { email })
         console.log("Received response", response);
         if (response.data.success) {
             dispatch({ type: SEND_OTP_SUCCESS, payload: response.data.data })
@@ -156,7 +158,7 @@ export const verifyOTPAction = (otp) => async (dispatch) => {
     dispatch({ type: VERIFY_OTP_REQUEST })
 
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/otp-verify", { otp })
+           const response = await api.post('/Auth/otp-verify', { otp })
 
         if (response.data.success) {
             dispatch({ type: VERIFY_OTP_SUCCESS, payload: response.data.data })
@@ -176,7 +178,7 @@ export const updatepasswordAction = (password) => async (dispatch) => {
     dispatch({ type: UPDATE_PASSWORD_REQUEST })
 
     try {
-        const response = await axios.patch("https://sportsmart-ag6m.onrender.com/update-password", { password })
+      const response = await api.patch('/update-password', { password })
         console.log(response)
         if (response.data.success) {
             dispatch({ type: UPDATE_PASSWORD_SUCCESS, payload: response.data.data })
@@ -194,7 +196,7 @@ export const updatepasswordAction = (password) => async (dispatch) => {
 export const getUserAction = () => async (dispatch) => {
     dispatch({ type: GET_USER_REQUEST })
     try {
-        const response = await axios.get("https://sportsmart-ag6m.onrender.com/Auth/getuser")
+       const response = await api.get('/Auth/getuser')
         if (response.data.success) {
             dispatch({ type: GET_USER_SUCCESS, payload: response.data.data })
         }
@@ -206,7 +208,7 @@ export const getUserAction = () => async (dispatch) => {
 export const addAddressAction = (formData) => async (dispatch) => {
     dispatch({ type: ADD_ADDRESS_REQUEST })
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/Auth/addAddress", formData)
+    const response = await api.post('/Auth/addAddress', formData)
         if (response.data.success) {
             dispatch({ type: ADD_ADDRESS_SUCCESS, payload: response.data.data })
             toast.success(response.data.data)
@@ -221,7 +223,7 @@ export const addAddressAction = (formData) => async (dispatch) => {
 export const getAddressAction = () => async (dispatch) => {
     dispatch({ type: GET_ADDRESS_REQUEST })
     try {
-        const response = await axios.get("https://sportsmart-ag6m.onrender.com/Auth/getAddress")
+            const response = await api.get('/Auth/getAddress')
         if (response.data.success) {
             dispatch({ type: GET_ADDRESS_SUCCESS, payload: response.data.data })
         } else {
@@ -236,7 +238,7 @@ export const placeOrderAction = (navigate) => async (dispatch) => {
     
     dispatch({ type: PLACE_ORDER_REQUEST });
     try {
-        const response = await axios.post("https://sportsmart-ag6m.onrender.com/orders");
+          const response = await api.post('/orders')
        
 
 
@@ -247,7 +249,7 @@ export const placeOrderAction = (navigate) => async (dispatch) => {
         }
         else {
             dispatch({ type: PLACE_ORDER_FAILURE, payload: response.data.message })  
-            toast.error(response.message)   
+           toast.error(response.data.message)
            
         }
     } catch (error) {

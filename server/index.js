@@ -16,17 +16,33 @@ const PORT = process.env.PORT || 7000;
 
 connectDB()
 
-server.get("/", (req, res) => {
-    res.send("Backend is running");
-});
+const allowedOrigins = [
+  'http://localhost:5173',            
+  'https://sportsmart.netlify.app',   
+  process.env.FRONTEND_URL,         
+].filter(Boolean);
 
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`Not allowed by CORS: ${origin}`));
+  },
+  credentials: true,   
+};
+
+;
+
+server.use(cors(corsOptions));
 server.use(express.json());
 server.use(cookieParser());
 
-server.use(cors({
-    origin: "https://sportsmart.netlify.app",
-    credentials: true,
-}))
+server.get("/", (req, res) => {
+  res.send("Backend is running");
+});
 
 server.use('/Auth', UserRouter);
 server.use("/Product", productRouter);

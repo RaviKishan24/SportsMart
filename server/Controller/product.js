@@ -113,7 +113,7 @@ const GetProductByCategory = async (req, res) => {
 
 const SearchProduct = async (req, res) => {
     try {
-        const { keyword } = req.body;
+        const { keyword } = req.query; 
 
         if (!keyword) {
             return res.status(400).json({

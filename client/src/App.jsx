@@ -13,11 +13,10 @@ import Layout from "./Components/Layout"
 import Home from './Components/Home'
 import Register from './Components/Register'
 import OtpVerification from './Components/OtpVerification'
-import Ball from './Components/Products/Ball'
-import Bat from './Components/Products/Bat'
 import Cart from './Components/Cart'
 import Login from './Components/Login'
 import ProductDetails from './Components/ProductDetails'
+import ProductList from './Components/ProductList'
 
 import Account from './Components/User/Account'
 import Upload from './Components/Upload'
@@ -30,7 +29,6 @@ import Products from './Components/Admin/Products'
 import AdminNavbar from './Components/Admin/AdminNavbar'
 import AdminHome from './Components/Admin/AdminHome'
 import PlaceOrder from './Components/User/PlaceOrder'
-import Football from './Components/Products/Football'
 import Passwordchange from "./Components/User/Passwordchange"
 import Story from './Components/footer/Story'
 import Terms from './Components/footer/Terms'
@@ -44,15 +42,6 @@ import Cricket from './Components/footer/Criket'
 import Archery from './Components/footer/Archery'
 import Tennis from './Components/footer/Tennis'
 import Foot from './Components/footer/Foot'
-import Carrom from './Components/Products/Carrom'
-import Badminton from './Components/Products/Badminton'
-import Basket from './Components/Products/Basket'
-import Volly from './Components/Products/Volly'
-import Chess from './Components/Products/Chess'
-import Table from './Components/Products/Table'
-import Shuttles from './Components/Products/Shuttles'
-import Footwears from './Components/Products/Footwears'
-import Apparels from './Components/Products/Apparels'
 import AllCategories from './Components/AllCategories'
 
 const router = createBrowserRouter(
@@ -60,26 +49,18 @@ const router = createBrowserRouter(
     path: "/", element: <Layout />, children: [
       { path: "/product/:productid", element: <ProductDetails /> },
       { path: '/', element: <Home /> },
-      { path: "/Bat", element: <Bat />, },
       { path: "/Login", element: <Login /> },
 
       { path: "/Register", element: <Register /> },
       { path: "/otp-verification", element: <OtpVerification /> },
       { path: "/cart", element: <Cart /> },
       { path: "/placeOrder", element: <PlaceOrder></PlaceOrder> },
-      { path: "/Ball", element: <Ball /> },
-      { path: "/badminton", element: <Badminton></Badminton> },
-      { path: "/basket", element: <Basket></Basket> },
-      { path: "/volly", element: <Volly></Volly> },
-      { path: "/chess", element: <Chess></Chess> },
-      { path: "/table", element: <Table></Table> },
-      { path: "/shuttle", element: <Shuttles></Shuttles> },
-      { path: "/trophy", element: <Footwears></Footwears> },
-      { path: "/apparels", element: <Apparels></Apparels> },
-      { path: "/carromboard", element: <Carrom></Carrom> },
+      { path: "/category/:category", element: <ProductList /> },
+      
+    
 
       { path: '/Account', element: <Account /> },
-      { path: "/Football", element: <Football /> },
+  
       { path: '/upload', element: <Upload /> },
       { path: '/changepassword', element: <Passwordchange /> },
       { path: '/our-story', element: <Story></Story> },
@@ -99,21 +80,18 @@ const router = createBrowserRouter(
     ]
   },
   {
-    path: "/admin", element: <PrivateRoute role={['admin']} />,   // Protects all /admin routes
+    path: "/admin", element: <PrivateRoute role={['admin']} />,  
     children: [
       { path: "", element: <AdminNavbar /> },
       { path: "home", element: <AdminHome /> },
       { path: "setting", element: <Setting /> },
       { path: "customers", element: <Customers /> },
       { path: "products", element: <Products /> },
-
-
-
     ]
   }
 
   ])
-function App() {
+function  App() {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -145,7 +123,6 @@ function App() {
         console.error("Error checking auth status:", error);
       }
     };
-
     checkAuthentication();
   }, [dispatch]);
 

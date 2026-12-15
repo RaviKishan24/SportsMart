@@ -1,0 +1,32 @@
+/* Components/ProductList.css */
+.pl-page {
+  width: 100%;
+  padding: 60px 40px;
+}
+
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pl-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #555;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .pl-page {
+    padding: 30px 16px;
+  }
+  .pl-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+}
