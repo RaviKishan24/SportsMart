@@ -14,3 +14,8 @@ uploads/
 coverage/
 *.log
 package-lock.json
+
+dist
+stats.html
+node_modules
+.env
