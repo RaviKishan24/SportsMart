@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import goal from "../assets/crowsel/goal.png";
+import goal from "../assets/crowsel/goal.webp";
 import "./OurGoal.css";
 
 function OurGoal() {

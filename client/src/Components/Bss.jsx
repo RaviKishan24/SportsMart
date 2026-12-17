@@ -3,24 +3,24 @@ import { Link } from "react-router-dom";
 import "./bss.css";
 
 // Under ₹199
-import u199Desktop from "../assets/bss/Under-199-Desktop.png";
-import u199Tablet from "../assets/bss/Under-199-Tablet.png";
-import u199Mobile from "../assets/bss/Under-199-Mobile.png";
+import u199Desktop from "../assets/bss/Under-199-Desktop.webp";
+import u199Tablet from "../assets/bss/Under-199-Tablet.webp";
+import u199Mobile from "../assets/bss/Under-199-Mobile.webp";
 
 // Under ₹399
-import u399Desktop from "../assets/bss/Under-399-Desktop.png";
-import u399Tablet from "../assets/bss/Under-399-Tablet.png";
-import u399Mobile from "../assets/bss/Under-399-Mobile.png";
+import u399Desktop from "../assets/bss/Under-399-Desktop.webp";
+import u399Tablet from "../assets/bss/Under-399-Tablet.webp";
+import u399Mobile from "../assets/bss/Under-399-Mobile.webp";
 
 // Under ₹799
-import u799Desktop from "../assets/bss/Under-799-Desktop.png";
-import u799Tablet from "../assets/bss/Under-799-Tablet.png";
-import u799Mobile from "../assets/bss/Under-799-Mobile.png";
+import u799Desktop from "../assets/bss/Under-799-Desktop.webp";
+import u799Tablet from "../assets/bss/Under-799-Tablet.webp";
+import u799Mobile from "../assets/bss/Under-799-Mobile.webp";
 
 // Under ₹999
-import u999Desktop from "../assets/bss/Under-999-Desktop.png";
-import u999Tablet from "../assets/bss/Under-999-Tablet.png";
-import u999Mobile from "../assets/bss/Under-999-Mobile.png";
+import u999Desktop from "../assets/bss/Under-999-Desktop.webp";
+import u999Tablet from "../assets/bss/Under-999-Tablet.webp";
+import u999Mobile from "../assets/bss/Under-999-Mobile.webp";
 
 function Bss() {
   const items = [

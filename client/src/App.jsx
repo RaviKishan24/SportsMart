@@ -1,46 +1,43 @@
-// src/App.jsx
+
+import { lazy,useEffect, useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { getUserAction } from "./redux/actions/user";
 import { getAdminAction } from "./redux/actions/admin";
 import PageLoader from "./Components/PageLoader";
-import "./App.css";
 import PrivateRoute from "./Components/PrivateRoute";
 import Layout from "./Components/Layout";
 import api from "./config/axiosConfig";
+import "./App.css";
 
+// ---- Lazy-loaded pages: each becomes its own JS file ----
+const Home = lazy(() => import("./Components/Home"));
+const Register = lazy(() => import("./Components/Register"));
+const OtpVerification = lazy(() => import("./Components/OtpVerification"));
+const Cart = lazy(() => import("./Components/Cart"));
+const Login = lazy(() => import("./Components/Login"));
+const ProductDetails = lazy(() => import("./Components/ProductDetails"));
+const ProductList = lazy(() => import("./Components/ProductList"));
+const AllCategories = lazy(() => import("./Components/AllCategories"));
+const Upload = lazy(() => import("./Components/Upload"));
 
-import Home from "./Components/Home";
-import Register from "./Components/Register";
-import OtpVerification from "./Components/OtpVerification";
-import Cart from "./Components/Cart";
-import Login from "./Components/Login";
-import ProductDetails from "./Components/ProductDetails";
-import ProductList from "./Components/ProductList";
+const Account = lazy(() => import("./Components/User/Account"));
+const PlaceOrder = lazy(() => import("./Components/User/PlaceOrder"));
+const Passwordchange = lazy(() => import("./Components/User/Passwordchange"));
 
-import Account from "./Components/User/Account";
-import Upload from "./Components/Upload";
+const Setting = lazy(() => import("./Components/Admin/Setting"));
+const Customers = lazy(() => import("./Components/Admin/Customers"));
+const Products = lazy(() => import("./Components/Admin/Products"));
+const AdminNavbar = lazy(() => import("./Components/Admin/AdminNavbar"));
+const AdminHome = lazy(() => import("./Components/Admin/AdminHome"));
 
-import Setting from "./Components/Admin/Setting";
-import Customers from "./Components/Admin/Customers";
-import Products from "./Components/Admin/Products";
-import AdminNavbar from "./Components/Admin/AdminNavbar";
-import AdminHome from "./Components/Admin/AdminHome";
-import PlaceOrder from "./Components/User/PlaceOrder";
-import Passwordchange from "./Components/User/Passwordchange";
-import AllCategories from "./Components/AllCategories";
-
-// ---- 5 individual legal / company pages ----
-import Privacy from "./Components/footer/Privacy";
-import Terms from "./Components/footer/Terms";
-import Return from "./Components/footer/Return";
-import Shipping from "./Components/footer/Shipping";
-import Story from "./Components/footer/Story";
-
-// ---- CategoryRouter handles the 7 brand + sport pages ----
-import CategoryRouter from "./Components/footer/CategoryRouter";
+const Privacy = lazy(() => import("./Components/footer/Privacy"));
+const Terms = lazy(() => import("./Components/footer/Terms"));
+const Return = lazy(() => import("./Components/footer/Return"));
+const Shipping = lazy(() => import("./Components/footer/Shipping"));
+const Story = lazy(() => import("./Components/footer/Story"));
+const CategoryRouter = lazy(() => import("./Components/footer/CategoryRouter"));
 
 const router = createBrowserRouter([
   {
@@ -100,33 +97,31 @@ function App() {
   const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
-    const checkAuthentication = async () => {
-      try {
-        // 1. Try user session
-        const userRes = await api.get("/api/check-auth");
-        if (userRes.data?.isAuthenticated) {
-          await dispatch(getUserAction());
-          localStorage.setItem("role", "user");
-          return;
-        }
+   const checkAuthentication = async () => {
+  try {
+    const [userRes, adminRes] = await Promise.allSettled([
+      api.get("/api/check-auth"),
+      api.get("/adminApi/check-auth"),
+    ]);
 
-        // 2. Try admin session
-        const adminRes = await api.get("/adminApi/check-auth");
-        if (adminRes.data?.isAuthenticated) {
-          await dispatch(getAdminAction());
-          localStorage.setItem("role", "admin");
-          return;
-        }
-
-        // 3. No session
-        localStorage.removeItem("role");
-      } catch (error) {
-        console.error("Auth check failed:", error);
-        localStorage.removeItem("role");
-      } finally {
-        setAuthChecked(true);
-      }
-    };
+    if (userRes.status === "fulfilled" && userRes.value.data?.isAuthenticated) {
+      await dispatch(getUserAction());
+      localStorage.setItem("role", "user");
+      return;
+    }
+    if (adminRes.status === "fulfilled" && adminRes.value.data?.isAuthenticated) {
+      await dispatch(getAdminAction());
+      localStorage.setItem("role", "admin");
+      return;
+    }
+    localStorage.removeItem("role");
+  } catch (error) {
+    console.error("Auth check failed:", error);
+    localStorage.removeItem("role");
+  } finally {
+    setAuthChecked(true);
+  }
+};
     checkAuthentication();
   }, [dispatch]);
 

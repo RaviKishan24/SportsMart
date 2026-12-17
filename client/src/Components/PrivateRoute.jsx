@@ -1,21 +1,19 @@
-import React from 'react'
-import { useSelector } from 'react-redux'
-import { Navigate, Outlet } from "react-router-dom"
-
+import { Suspense } from "react";
+import { Navigate, Outlet } from "react-router-dom";
+import PageLoader from "./PageLoader";
 
 function PrivateRoute({ role }) {
-
   const storedRole = localStorage.getItem("role");
 
-  if (!storedRole) {
-    return <Navigate to="/" replace />;
-  }
-  if (!role.includes(storedRole)) {
+  if (!storedRole || !role.includes(storedRole)) {
     return <Navigate to="/" replace />;
   }
 
-
-  return <Outlet />
-};
+  return (
+    <Suspense fallback={<PageLoader label="Loading..." />}>
+      <Outlet />
+    </Suspense>
+  );
+}
 
 export default PrivateRoute;

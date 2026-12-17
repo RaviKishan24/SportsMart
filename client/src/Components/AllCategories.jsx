@@ -12,8 +12,8 @@ import volleyball from '../assets/snavbar/Volleyballs.webp'
 import shuttle from '../assets/snavbar/shuttle.webp'
 import chess from '../assets/snavbar/chess.jpg'
 import trophy from '../assets/snavbar/trophy.webp'
-import apparels from '../assets/snavbar/apparels.png'
-import tennis from '../assets/snavbar/tennis.png'
+import apparels from '../assets/snavbar/apparels.webp'
+import tennis from '../assets/snavbar/tennis.webp'
 import basketball from '../assets/snavbar/basketball.jpg'
 
 function AllCategories() {

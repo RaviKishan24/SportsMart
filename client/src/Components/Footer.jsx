@@ -1,8 +1,8 @@
 import React from "react";
 import "./Footer.css";
 import { Link } from "react-router-dom";
-import appstore from "../assets/cnn/appstore.png";
-import googleplay from "../assets/cnn/googleplay.png";
+import appstore from "../assets/cnn/appstore.webp";
+import googleplay from "../assets/cnn/googleplay.webp";
 import logoDark from "../assets/logo/sportsmart-logo-dark.svg";
 
 const TRUST_ITEMS = [

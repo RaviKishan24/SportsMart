@@ -1,5 +1,4 @@
 import "./Navbar.css";
-import logo from "../assets/logo/smlogo.png";
 import logoWide from "../assets/logo/sportsmart-logo-dark.svg";
 import logoMark from "../assets/logo/sportsmart-mark.svg";
 import { Link, useNavigate } from "react-router-dom";

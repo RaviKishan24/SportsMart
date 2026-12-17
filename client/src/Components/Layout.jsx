@@ -1,20 +1,18 @@
+// Components/Layout.jsx
+import { Suspense } from "react";
+import { Outlet } from "react-router-dom";
+import PageLoader from "./PageLoader";
 import Navbar from "./Navbar"
 import Footer from "./Footer"
-import { Outlet } from "react-router-dom"
-import ScrollToTop from "./ScrollToTop"
 
-function Layout() {
+export default function Layout() {
   return (
     <>
       <Navbar />
-         <ScrollToTop/>
-
-      {/* Page renders here */}
-      <Outlet />
-
+      <Suspense fallback={<PageLoader label="Loading..." />}>
+        <Outlet />
+      </Suspense>
       <Footer />
     </>
-  )
+  );
 }
-
-export default Layout
