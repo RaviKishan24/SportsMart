@@ -1,23 +1,21 @@
 .otp-main {
-    width: 100%;
-    min-height: 100vh;
-    height: auto;
-    background-color: #f4f4f4;
-    align-items: center;
-    justify-content: center;
-    display: flex;
-
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  padding: 15px 25px;
 }
 
 .otp {
-    position: relative;
-    height: 200px;
-    width: 500px;
-
+  position: relative;
+  height: 200px;
+  width: 500px;
 }
 
 .resend-otp {
-    position: absolute;
-    right: 0;
-    cursor: pointer;
+  position: absolute;
+  right: 0;
+  cursor: pointer;
 }

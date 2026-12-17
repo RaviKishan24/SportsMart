@@ -1,114 +1,181 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import "./Cart.css"
-import { useDispatch, useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router';
-import { fetchcartproductAction, increaseQuantityAction, decreaseQuantityAction, removeproductfromcartAction, } from "../redux/actions/cart"
-import { toast } from 'sonner';
+import React, { useEffect } from "react";
+import "./Cart.css";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import {
+  fetchcartproductAction,
+  increaseQuantityAction,
+  decreaseQuantityAction,
+  removeproductfromcartAction,
+} from "../redux/actions/cart";
+import { toast } from "sonner";
 
 function Cart() {
   const dispatch = useDispatch();
-  const navigate=useNavigate();
+  const navigate = useNavigate();
   const cartProducts = useSelector((store) => store.cartGS.data || []);
-  const user = useSelector((state) => state.userGS.user)
-  
+  const user = useSelector((state) => state.userGS.user);
+
   useEffect(() => {
-    if (user) {
-      dispatch(fetchcartproductAction())
-    }
-  }, [dispatch, user])
+    if (user) dispatch(fetchcartproductAction());
+  }, [dispatch, user]);
 
-
-  const handleIncreaseQuantity = (productId) => {
+  const handleIncreaseQuantity = (productId) =>
     dispatch(increaseQuantityAction(productId));
 
-  };
-
-  const handleDecreaseQuantity = (productId) => {
+  const handleDecreaseQuantity = (productId) =>
     dispatch(decreaseQuantityAction(productId));
-
-
-  };
 
   const removefromcart = (productId) => {
     try {
-      dispatch(removeproductfromcartAction(productId))
+      dispatch(removeproductfromcartAction(productId));
     } catch (error) {
-      console.error('Error   remove product to cart:', error);
+      console.error("Error removing product from cart:", error);
     }
+  };
 
-  }
-
-  const placeorderButton=()=>{
-    if(cartProducts.length ===0){
-      toast.error("User has no product in cart")
-    } else{
-      navigate('/placeOrder')
+  const placeorderButton = () => {
+    if (cartProducts.length === 0) {
+      toast.error("User has no product in cart");
+    } else {
+      navigate("/placeOrder");
     }
+  };
+
+  const totalOriginalPrice = cartProducts.reduce(
+    (sum, p) => sum + p.price * p.quantity,
+    0
+  );
+  const totalDiscountPrice = cartProducts.reduce(
+    (sum, p) => sum + p.discount * p.quantity,
+    0
+  );
+  const totalAmount = totalOriginalPrice - totalDiscountPrice;
+
+  if (cartProducts.length === 0) {
+    return (
+      <div className="cart-empty">
+        <div className="cart-empty-icon" aria-hidden="true">
+          <i className="fa-solid fa-cart-shopping" />
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything yet.</p>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => navigate("/")}
+        >
+          Start shopping
+          <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+        </button>
+      </div>
+    );
   }
-
-  const totaloriginalprice = cartProducts.reduce((accumulator, product) => {
-    return accumulator + product.price * product.quantity
-  }, 0)
-  const totaldiscountprice = cartProducts.reduce((accumulator, product) => {
-    return accumulator + product.discount * product.quantity
-  }, 0)
-
 
   return (
-    <div>
-      <div className='row cart-main mx-5'>
-        <div className='cart-header d-flex jusify-content-between align-item-center'>
-          <span className="header-item">Product</span>
-          <span className="header-item">Price</span>
-          <span className="header-item">Quantity</span>
-          <span className="header-item">Bill Amounts</span>
+    <div className="cart-main">
+      <div className="cart-list">
+        <div className="cart-header">
+          <span>Product</span>
+          <span>Price</span>
+          <span>Quantity</span>
+          <span className="text-right">Total</span>
         </div>
-        <div className='col-8 '>
-          <div>
-            {cartProducts.map((item) => {
-              return (
-                <div className='cart-container ' key={item._id}>
-                  <div className="cart-details ">
-                    <div className='cart-item d-flex justify-content-between align-item-center'>
-                      <div className='product-info d-flex'>
-                        <img className='cart-img' src={item.thumbnail} alt="" />
-                        <div className='product-text'>
-                          <h6 className='Product-title'>{item.title}</h6>
-                          <p className='delivery-date'>Delivery by: 12 jan 2025 ,Sun</p>
-                        </div>
-                      </div>
-                      <div className=' price-info gap-2'>
-                        <p className='original-price '> ₹{item.price}</p>
-                        <p className='discounted-price'>₹{item.price - item.discount}</p>
-                      </div>
-                      <div className='quantity  align-items-center gap-2 '>
-                        <button className='quantity-button' onClick={() => handleDecreaseQuantity(item.productId)}>-</button>
-                        <span>{item.quantity}</span>
-                        <button className='quantity-button ' onClick={() => handleIncreaseQuantity(item.productId)} >+</button>
-                      </div>
-                    </div>
-                    <div className=' container d-flex gap-5'>
-                      <h6 className='cursor-pointer '>SAVE FOR LATER</h6>
-                      <h6 className='cursor-pointer' onClick={() => removefromcart(item.productId)}>REMOVE</h6>
-                    </div>
+
+        {cartProducts.map((item) => {
+          const lineTotal = (item.price - item.discount) * item.quantity;
+          return (
+            <div className="cart-details" key={item._id}>
+              <div className="cart-item">
+                <div className="product-info">
+                  <img
+                    className="cart-img"
+                    src={item.thumbnail}
+                    alt={item.title}
+                    loading="lazy"
+                  />
+                  <div className="product-text">
+                    <h6 className="product-title">{item.title}</h6>
+                    <p className="delivery-date">
+                      Delivery by 12 Jan 2025, Sun
+                    </p>
                   </div>
                 </div>
-              )
-            })}
-          </div>
-        </div>
-        <div className='bill-summary col-4'>
-          <div className='calulations'>
-            <h5 className='gap-5'>Price: ₹{totaloriginalprice}</h5>
-            <h5>discount: ₹{totaldiscountprice}</h5>
-            <h5 className='mb-3'>deliverycharge:₹{"0"}</h5>
-          </div>
-          <h5 className='mt-2'>Total Amount:₹{totaloriginalprice - totaldiscountprice}</h5>
-          <Link> <button className='btn btn-danger mt-2'  onClick={placeorderButton}>Place Order</button></Link>
-        </div>
+
+                <div className="price-info">
+                  <span className="original-price">₹{item.price}</span>
+                  <span className="discounted-price">
+                    ₹{item.price - item.discount}
+                  </span>
+                </div>
+
+                <div className="quantity">
+                  <button
+                    type="button"
+                    className="quantity-btn"
+                    onClick={() => handleDecreaseQuantity(item.productId)}
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <span>{item.quantity}</span>
+                  <button
+                    type="button"
+                    className="quantity-btn"
+                    onClick={() => handleIncreaseQuantity(item.productId)}
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div className="line-total">₹{lineTotal}</div>
+              </div>
+
+              <div className="cart-actions">
+                <button type="button" className="save-later">
+                  Save for later
+                </button>
+                <button
+                  type="button"
+                  className="remove"
+                  onClick={() => removefromcart(item.productId)}
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          );
+        })}
       </div>
-    </div >
+
+      <aside className="bill-summary">
+        <header className="bill-summary-header">
+          <span>Order Summary</span>
+          <span className="bill-summary-count">
+            {cartProducts.length} {cartProducts.length === 1 ? "item" : "items"}
+          </span>
+        </header>
+
+        <h5>Price: ₹{totalOriginalPrice}</h5>
+        <h5>Discount: −₹{totalDiscountPrice}</h5>
+        <h5>Delivery: ₹0</h5>
+
+        <div className="total-row">
+          <span>Total</span>
+          <span>₹{totalAmount}</span>
+        </div>
+
+        <button
+          type="button"
+          className="btn btn-place-order"
+          onClick={placeorderButton}
+        >
+          Place order
+          <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+        </button>
+      </aside>
+    </div>
   );
 }
 

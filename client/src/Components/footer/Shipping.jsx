@@ -1,66 +1,91 @@
-import React from 'react'
-import './return.css'
-const Shipping = () => {
+import { Link } from "react-router-dom";
+import "./Shipping.css";
+
+const TIERS = [
+  { name: "Standard", time: "5–7 days", cost: "Free", costNote: "on orders over ₹999", icon: "fa-truck", featured: false },
+  { name: "Express", time: "2–3 days", cost: "₹99", costNote: "additional charges", icon: "fa-truck-fast", featured: true },
+  { name: "Same-Day", time: "Same day", cost: "₹199", costNote: "orders before 12 PM", icon: "fa-bolt", featured: false },
+];
+
+const INFO = [
+  { icon: "fa-box", title: "Order Processing", body: "All orders are processed within 1–2 business days, excluding weekends and holidays. You'll receive a tracking number via email once your order ships." },
+  { icon: "fa-globe", title: "International Shipping", body: "We ship to India, USA, Canada, UK, and Australia. International orders may take longer and customs duties or import taxes may apply." },
+  { icon: "fa-clock", title: "Delivery Time", body: "Delivery time varies based on location and shipping method. Delays may occur due to unforeseen circumstances like weather or customs." },
+  { icon: "fa-triangle-exclamation", title: "Lost or Damaged", body: "Contact us immediately at sportsmart@gmail.com. We'll assist in resolving the issue and may issue a replacement or refund." },
+];
+
+function Shipping() {
   return (
-    <div>
-      <div className="page-container">
-      <h2 className="page-title">Shipping Policy</h2>
+    <div className="page-root">
+      <header className="page-hero">
+        <Link to="/" className="page-back">
+          <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back to home
+        </Link>
+        <span className="page-tag">Support</span>
+        <h1 className="page-title">Shipping Policy</h1>
+        <p className="page-lead">
+          We deliver as quickly and efficiently as possible. Here's how
+          shipping and delivery work at SportsMart.
+        </p>
+      </header>
 
-      <p className="page-text">
-        At <strong>SportsMart</strong>, we strive to deliver your order as quickly and efficiently as possible. This Shipping Policy explains how we handle shipping and delivery for orders placed on our website.
-      </p>
+      <section className="sh-tiers-section">
+        <h2 className="sh-section-title">Shipping Options</h2>
+        <div className="sh-tiers">
+          {TIERS.map((t) => (
+            <div className={`sh-tier ${t.featured ? "sh-tier--featured" : ""}`} key={t.name}>
+              {t.featured && <span className="sh-tier-badge">Popular</span>}
+              <div className="sh-tier-icon">
+                <i className={`fa-solid ${t.icon}`} aria-hidden="true" />
+              </div>
+              <h3 className="sh-tier-name">{t.name}</h3>
+              <p className="sh-tier-time">
+                <i className="fa-regular fa-clock" aria-hidden="true" /> {t.time}
+              </p>
+              <div className="sh-tier-cost">
+                <span className="sh-tier-cost-main">{t.cost}</span>
+                <span className="sh-tier-cost-note">{t.costNote}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <h3 className="page-subtitle">Shipping Methods</h3>
-      <p className="page-text">
-        We offer several shipping options to ensure that your order reaches you in the most convenient way. You can choose from the following:
-      </p>
-      <ul className="page-list">
-        <li><strong>Standard Shipping:</strong> Delivery within 5–7 business days.</li>
-        <li><strong>Express Shipping:</strong> Delivery within 2–3 business days (additional charges may apply).</li>
-        <li><strong>Same-Day Delivery:</strong> Available in select locations for orders placed before 12 PM (additional charges apply).</li>
-      </ul>
+      <section className="sh-info-section">
+        <h2 className="sh-section-title">Good to know</h2>
+        <div className="sh-info-grid">
+          {INFO.map((item) => (
+            <article className="sh-info-card" key={item.title}>
+              <div className="sh-info-icon">
+                <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
+              </div>
+              <h3 className="sh-info-title">{item.title}</h3>
+              <p className="sh-info-body">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      <h3 className="page-subtitle">Shipping Costs</h3>
-      <p className="page-text">
-        Shipping fees are calculated based on the weight of the products in your order and the destination. The total shipping cost will be displayed at checkout before you complete your purchase.
-      </p>
+      <div className="sh-note">
+        <i className="fa-solid fa-circle-info" aria-hidden="true" />
+        <div>
+          <strong>Address accuracy:</strong> Please ensure your shipping address is correct when placing your order. We are not responsible for delays or undelivered packages due to incorrect address information.
+        </div>
+      </div>
 
-      <h3 className="page-subtitle">International Shipping</h3>
-      <p className="page-text">
-        We currently ship to the following countries: India, the United States, Canada, the United Kingdom, and Australia. International orders may take longer to process, and customs duties or import taxes may apply. These fees are the responsibility of the recipient.
-      </p>
-
-      <h3 className="page-subtitle">Order Processing</h3>
-      <p className="page-text">
-        All orders are processed within 1–2 business days, excluding weekends and holidays. You will receive a tracking number via email once your order has been shipped. 
-      </p>
-
-      <h3 className="page-subtitle">Delivery Time</h3>
-      <p className="page-text">
-        The delivery time varies based on your location and the shipping method chosen. Please refer to the shipping options above for estimated delivery times. While we aim to deliver within the estimated time frame, delays may occur due to unforeseen circumstances (e.g., weather, customs, etc.).
-      </p>
-
-      <h3 className="page-subtitle">Lost or Damaged Shipments</h3>
-      <p className="page-text">
-        If your order is lost or damaged during transit, please contact our customer support team immediately at <strong>sportsmart@gmail.com</strong>. We will assist you in resolving the issue and may issue a replacement or refund if applicable.
-      </p>
-
-      <h3 className="page-subtitle">Address Accuracy</h3>
-      <p className="page-text">
-        Please ensure that your shipping address is correct when placing your order. We are not responsible for delays or undelivered packages due to incorrect address information provided at checkout.
-      </p>
-
-      <h3 className="page-subtitle">Contact Us</h3>
-      <p className="page-text">
-        If you have any questions or concerns about our shipping policy, feel free to contact our customer support team. We're here to help!
-      </p>
-      <p className="page-text">
-        Email: <strong>sportsmart@gmail.com</strong><br />
-        Phone: <strong>(+91)8539859375</strong>
-      </p>
+      <footer className="sh-contact">
+        <p>Questions about shipping? We're here to help.</p>
+        <div className="sh-contact-links">
+          <a href="mailto:sportsmart@gmail.com">
+            <i className="fa-solid fa-envelope" aria-hidden="true" /> sportsmart@gmail.com
+          </a>
+          <a href="tel:+918539859375">
+            <i className="fa-solid fa-phone" aria-hidden="true" /> (+91) 8539859375
+          </a>
+        </div>
+      </footer>
     </div>
-    </div>
-  )
+  );
 }
 
-export default Shipping
+export default Shipping;

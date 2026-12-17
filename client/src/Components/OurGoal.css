@@ -1,61 +1,80 @@
 .goal-container {
-    width: 100%;
-    padding: 10px 10px;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--s-7) var(--s-4);
 }
 
-.goal-title {
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 32px;
+.goal-header { text-align: center; margin-bottom: var(--s-6); }
+
+.goal-kicker {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: var(--s-2);
+  background: var(--ink);
+  color: var(--highlight);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: var(--radius);
 }
 
-/* FLEX LAYOUT */
+.goal-heading {
+  margin: 0;
+  font-size: var(--fs-xl);
+  letter-spacing: 1px;
+}
+
 .goal-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--s-6);
+  align-items: center;
 }
 
-/* IMAGE SECTION */
 .goal-image img {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 10px;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 28px rgba(27, 27, 31, 0.14);
 }
 
-/* TEXT SECTION */
-.goal-text {
-    max-width: 900px;
-}
-
-.goal-text h2 {
-    margin-bottom: 15px;
-    font-size: 24px;
-}
+.goal-text { line-height: 1.6; }
 
 .goal-text p {
-    margin-bottom: 15px;
-    line-height: 1.6;
+  margin: 0 0 var(--s-4);
+  color: var(--muted);
 }
 
-.goal-btn {
-    padding: 10px 20px;
-    border: none;
-    background-color: black;
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
+.goal-text p strong { color: var(--ink); font-weight: 700; }
+
+.goal-lead {
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--ink);
 }
 
-/* 🔥 RESPONSIVE DESIGN */
-@media (max-width: 768px) {
-    .goal-content {
-        flex-direction: column; /* IMAGE UP, TEXT DOWN */
-        text-align: center;
-    }
+.goal-btn { margin-top: var(--s-3); }
+.goal-btn i { font-size: 12px; transition: transform var(--t-fast) var(--ease); }
+.goal-btn:hover i { transform: translateX(4px); }
 
-    .goal-image img {
-        max-width: 100%;
-    }
+@media (max-width: 900px) {
+  .goal-content { grid-template-columns: 1fr; gap: var(--s-5); }
+  .goal-image img { max-height: 420px; width: auto; margin: 0 auto; }
+}
+
+@media (max-width: 600px) {
+  .goal-container { padding: var(--s-6) var(--s-3); }
+  .goal-header { margin-bottom: var(--s-5); }
+  .goal-heading { font-size: var(--fs-lg); letter-spacing: 0.5px; }
+  .goal-lead { font-size: var(--fs-base); }
+  .goal-btn { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .goal-container { padding: var(--s-5) var(--s-2); }
+  .goal-kicker { font-size: 10px; padding: 3px 8px; }
+  .goal-text p { font-size: var(--fs-sm); }
+  .goal-btn { height: 44px; font-size: var(--fs-xs); }
 }

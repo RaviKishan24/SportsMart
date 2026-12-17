@@ -34,22 +34,35 @@ function AllCategories() {
     ];
 
     return (
-        <div className="allcat-container">
-            <h1>All Categories</h1>
+  <section className="page-root">
+    <header className="page-hero">
+      <Link to="/" className="page-back">
+        <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+        Back to home
+      </Link>
+      <span className="page-tag">Browse all</span>
+      <h1 className="page-title">All Categories</h1>
+      <p className="page-lead">
+        Gear for every sport, every level. Pick a category to start shopping.
+      </p>
+    </header>
 
-            <div className="allcat-grid">
-                {categories.map((item, index) => (
-                    <Link to={item.link} key={index} className="allcat-card">
-
-                        <img src={item.img} alt={item.label} />
-
-                        <p>{item.label}</p>
-
-                    </Link>
-                ))}
-            </div>
-        </div>
-    )
+    <div className="allcat-grid">
+      {categories.map((item) => (
+        <Link to={item.link} key={item.label} className="allcat-card">
+          <img
+            className="allcat-image"
+            src={item.img}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="allcat-label">{item.label}</span>
+        </Link>
+      ))}
+    </div>
+  </section>
+);
 }
 
 export default AllCategories

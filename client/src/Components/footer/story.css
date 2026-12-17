@@ -1,37 +1,164 @@
-.page-container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    font-family: 'Segoe UI', sans-serif;
-    line-height: 1.7;
-  }
-  
-  .page-title {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-  
-  .page-subtitle {
-    font-size: 1.5rem;
-    margin-top: 30px;
-    color: #333;
-  }
-  
-  .page-text {
-    font-size: 1rem;
-    color: #444;
-    margin-bottom: 20px;
-  }
-  
-  .page-list {
-    padding-left: 20px;
-    list-style-type: none;
-  }
-  
-  .page-list li::before {
-    content: '✔ ';
-    color: #27ae60;
-    margin-right: 5px;
-  }
-  
+.page-hero { margin-bottom: 40px; }
+
+.st-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 32px 20px;
+  margin-bottom: 56px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius);
+}
+.st-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.st-stat-val {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 24px + 1.5vw, 42px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  color: var(--highlight);
+}
+.st-stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+
+.st-body { max-width: 900px; margin: 0 auto; }
+
+.st-chapter {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 56px;
+  align-items: start;
+}
+.st-chapter-num {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 32px + 1.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: var(--brand);
+  opacity: 0.9;
+}
+.st-chapter-content h2 {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(27, 27, 31, 0.1);
+  font-size: clamp(22px, 20px + 0.5vw, 28px);
+  letter-spacing: 0.5px;
+}
+.st-chapter-content p {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 15px + 0.25vw, 17px);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.st-chapter-content p:last-child { margin-bottom: 0; }
+
+.st-quote {
+  margin: 56px 0;
+  padding: 40px 32px;
+  background: var(--bg);
+  border-left: 6px solid var(--brand);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.st-quote p {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 18px + 0.8vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.st-quote cite {
+  display: inline-block;
+  font-style: normal;
+  font-size: clamp(13px, 12px + 0.2vw, 15px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.st-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.st-value {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid rgba(27, 27, 31, 0.1);
+  border-radius: var(--radius);
+}
+.st-value-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  background: rgba(255, 90, 31, 0.1);
+  border-radius: var(--radius);
+  color: var(--brand);
+  font-size: 18px;
+}
+.st-value h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+.st-value p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.st-thanks {
+  margin-top: 56px;
+  padding: 40px 32px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.st-thanks h2 {
+  margin-bottom: 12px;
+  font-size: clamp(24px, 22px + 0.5vw, 32px);
+  letter-spacing: 0.5px;
+  color: var(--highlight);
+}
+.st-thanks p {
+  margin: 0 auto;
+  max-width: 620px;
+  font-size: clamp(15px, 14px + 0.25vw, 17px);
+  line-height: 1.6;
+  color: var(--muted-on-dark);
+}
+
+@media (max-width: 900px) {
+  .st-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .st-chapter { grid-template-columns: 60px minmax(0, 1fr); gap: 16px; margin-bottom: 44px; }
+}
+@media (max-width: 600px) {
+  .st-stats { padding: 24px 16px; margin-bottom: 40px; }
+  .st-chapter { grid-template-columns: 1fr; gap: 8px; margin-bottom: 36px; }
+  .st-chapter-num { font-size: 36px; }
+  .st-quote { padding: 28px 20px; margin: 40px 0; }
+  .st-values { grid-template-columns: 1fr; }
+  .st-thanks { padding: 32px 20px; margin-top: 40px; }
+}

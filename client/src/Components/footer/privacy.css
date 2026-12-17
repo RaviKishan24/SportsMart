@@ -1,55 +1,148 @@
-/* PageStyles.css */
+.page-hero { margin-bottom: 40px; }
 
-.page-container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #ffffff;
-    color: #333;
-    line-height: 1.7;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+.pv-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--bg);
+  border-radius: var(--radius-round);
+  font-size: clamp(11px, 10px + 0.2vw, 13px);
+  font-weight: 500;
+  color: var(--muted);
+}
+.pv-meta i { font-size: 11px; color: var(--brand); }
+
+/* Layout */
+.pv-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* TOC */
+.pv-toc {
+  position: sticky;
+  top: 100px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid rgba(27, 27, 31, 0.1);
+  border-radius: var(--radius);
+}
+
+.pv-toc-title {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+.pv-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pv-toc-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: var(--radius);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.pv-toc-list a:hover { background: rgba(255, 90, 31, 0.08); color: var(--brand); }
+
+.pv-toc-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+/* Content */
+.pv-content { max-width: 720px; }
+
+.pv-section { margin-bottom: 48px; scroll-margin-top: 100px; }
+.pv-section:last-child { margin-bottom: 0; }
+
+.pv-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(27, 27, 31, 0.1);
+  font-size: clamp(20px, 18px + 0.5vw, 24px);
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: var(--brand);
+}
+.pv-num { font-size: 0.75em; color: var(--muted); }
+
+.pv-section p {
+  margin: 0 0 16px;
+  font-size: clamp(16px, 15px + 0.25vw, 17px);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.pv-section p:last-child { margin-bottom: 0; }
+.pv-section strong { color: var(--ink); font-weight: 700; }
+
+.pv-section ul {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pv-section ul li {
+  position: relative;
+  padding-left: 28px;
+  font-size: clamp(16px, 15px + 0.25vw, 17px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pv-section ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 122, 82, 0.12);
+  border-radius: 50%;
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pv-layout { grid-template-columns: 1fr; gap: 32px; }
+  .pv-toc { position: static; padding: 14px; }
+  .pv-toc-list {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  
-  .page-title {
-    font-size: 2.5rem;
-    margin-bottom: 25px;
-    text-align: center;
-    color: #2c3e50;
-    font-weight: 600;
-  }
-  
-  .page-subtitle {
-    font-size: 1.4rem;
-    margin-top: 25px;
-    margin-bottom: 10px;
-    color: #34495e;
-    font-weight: 500;
-  }
-  
-  .page-text {
-    font-size: 1rem;
-    margin-bottom: 18px;
-    color: #444;
-  }
-  
-  .page-list {
-    list-style: none;
-    padding-left: 0;
-    margin-bottom: 20px;
-  }
-  
-  .page-list li {
-    margin-bottom: 10px;
-    position: relative;
-    padding-left: 25px;
-  }
-  
-  .page-list li::before {
-    content: "✔";
-    position: absolute;
-    left: 0;
-    color: #27ae60;
-  }
-  
+  .pv-toc-list::-webkit-scrollbar { display: none; }
+  .pv-toc-list li { flex-shrink: 0; }
+  .pv-toc-list a { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .pv-section { margin-bottom: 36px; }
+}

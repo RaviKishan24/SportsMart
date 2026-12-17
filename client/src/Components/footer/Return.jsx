@@ -1,81 +1,100 @@
-import React from 'react'
-import './return.css'
-const Return = () => {
+import { Link } from "react-router-dom";
+import "./Return.css";
+
+const STEPS = [
+  { n: 1, title: "Start request", desc: "Contact support with your order ID", icon: "fa-envelope" },
+  { n: 2, title: "Ship it back", desc: "Use the return label we send you", icon: "fa-truck-fast" },
+  { n: 3, title: "We inspect", desc: "Team confirms item condition", icon: "fa-magnifying-glass" },
+  { n: 4, title: "Refund issued", desc: "Money back in 5–7 business days", icon: "fa-indian-rupee-sign" },
+];
+
+function Return() {
   return (
-    <div>
-      <div className="page-container">
-      <h2 className="page-title">Returns & Exchanges</h2>
+    <div className="page-root">
+      <header className="page-hero">
+        <Link to="/" className="page-back">
+          <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back to home
+        </Link>
+        <span className="page-tag">Support</span>
+        <h1 className="page-title">Returns &amp; Exchanges</h1>
+        <p className="page-lead">
+          Not satisfied? We're here to help. This policy explains how returns,
+          exchanges, and refunds work at SportsMart.
+        </p>
+      </header>
 
-      <p className="page-text">
-        At <strong>SportsMart</strong>, we want you to be completely satisfied with your purchase. If you're not, we're here to help.
-        This Returns & Exchanges policy explains how we handle product returns and exchanges, and how you can get a refund or replacement if necessary.
-      </p>
+      <section className="rt-flow-section">
+        <h2 className="rt-section-title">How it works</h2>
+        <div className="rt-flow">
+          {STEPS.map((s, i) => (
+            <div className="rt-step" key={s.n}>
+              <div className="rt-step-icon">
+                <i className={`fa-solid ${s.icon}`} aria-hidden="true" />
+              </div>
+              <div className="rt-step-num">{s.n}</div>
+              <h3 className="rt-step-title">{s.title}</h3>
+              <p className="rt-step-desc">{s.desc}</p>
+              {i < STEPS.length - 1 && <span className="rt-step-connector" aria-hidden="true">→</span>}
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <h3 className="page-subtitle">Return Policy</h3>
-      <p className="page-text">
-        If you are not satisfied with your purchase, you may return most items within 30 days of receiving your order. All returns must meet the following criteria:
-      </p>
-      <ul className="page-list">
-        <li>The product must be in its original condition (unused, unwashed, and in the original packaging).</li>
-        <li>Return requests must be made within 30 days of delivery.</li>
-        <li>Proof of purchase (receipt or order confirmation) must be provided for returns.</li>
-      </ul>
+      <section className="rt-cols-section">
+        <div className="rt-col rt-col--yes">
+          <div className="rt-col-head">
+            <i className="fa-solid fa-circle-check" aria-hidden="true" />
+            <h3>Eligible for return</h3>
+          </div>
+          <ul>
+            <li>Original condition (unused, unwashed, original packaging)</li>
+            <li>Request within 30 days of delivery</li>
+            <li>Proof of purchase (receipt or order confirmation)</li>
+          </ul>
+        </div>
 
-      <h3 className="page-subtitle">Exchange Policy</h3>
-      <p className="page-text">
-        We offer exchanges for items that are defective, damaged, or if you received the wrong product. You can exchange your item for:
-      </p>
-      <ul className="page-list">
-        <li>A replacement of the same item (subject to availability).</li>
-        <li>An item of equal or lesser value (with applicable price adjustment).</li>
-      </ul>
+        <div className="rt-col rt-col--no">
+          <div className="rt-col-head">
+            <i className="fa-solid fa-circle-xmark" aria-hidden="true" />
+            <h3>Non-returnable</h3>
+          </div>
+          <ul>
+            <li>Personalised items (custom jerseys, monogrammed products)</li>
+            <li>Opened/used undergarments, socks, swimwear</li>
+            <li>Items purchased on sale (unless defective)</li>
+          </ul>
+        </div>
+      </section>
 
-      <p className="page-text">
-        Exchange requests should be submitted within 30 days of receiving your order. Please ensure the item is in its original condition for exchanges.
-      </p>
+      <section className="rt-details">
+        <article className="rt-detail">
+          <h3>Exchange Policy</h3>
+          <p>We offer exchanges for items that are defective, damaged, or if you received the wrong product. Exchange for the same item (subject to availability) or one of equal/lesser value with price adjustment.</p>
+          <p>Exchange requests should be submitted within 30 days of receiving your order.</p>
+        </article>
+        <article className="rt-detail">
+          <h3>Refunds</h3>
+          <p>Once your return is processed, we'll issue a refund to the original payment method. Please allow 5–7 business days for the refund to appear in your account.</p>
+        </article>
+        <article className="rt-detail">
+          <h3>Shipping fees</h3>
+          <p>Shipping fees are non-refundable. If you receive a defective item or an incorrect product, we'll cover the cost of return shipping.</p>
+        </article>
+      </section>
 
-      <h3 className="page-subtitle">Non-Returnable Items</h3>
-      <p className="page-text">
-        The following items are non-returnable or non-exchangeable:
-      </p>
-      <ul className="page-list">
-        <li>Personalized items (e.g., custom jerseys, monogrammed products)</li>
-        <li>Opened or used items such as undergarments, socks, and swimwear</li>
-        <li>Items purchased on sale or during special promotions (unless defective)</li>
-      </ul>
-
-      <h3 className="page-subtitle">How to Return or Exchange an Item</h3>
-      <p className="page-text">
-        To initiate a return or exchange, follow these steps:
-      </p>
-      <ul className="page-list">
-        <li>Contact our Customer Support team at <strong>sportsmart@gmail.com</strong> or call our helpline at <strong>(+91) 7970613165</strong>.</li>
-        <li>Provide your order number, product details, and the reason for the return or exchange.</li>
-        <li>Our team will guide you through the process and provide you with a return label (for returns). Shipping fees may apply for returns.</li>
-      </ul>
-
-      <h3 className="page-subtitle">Refunds</h3>
-      <p className="page-text">
-        Once your return is processed, we will issue a refund to the original payment method. Please allow 5–7 business days for the refund to appear in your account.
-      </p>
-
-      <h3 className="page-subtitle">Shipping Fees</h3>
-      <p className="page-text">
-        Shipping fees are non-refundable. If you receive a defective item or an incorrect product, we will cover the cost of return shipping.
-      </p>
-
-      <h3 className="page-subtitle">Contact Us</h3>
-      <p className="page-text">
-        If you have any questions about our Returns & Exchanges policy, feel free to reach out to our customer support team. We're here to help!
-      </p>
-      <p className="page-text">
-        Email: <strong>sportsmart@gmail.com</strong><br />
-        Phone: <strong>(+91)8539859375</strong>
-      </p>
+      <footer className="rt-contact">
+        <p>Need to start a return or exchange? Reach out:</p>
+        <div className="rt-contact-links">
+          <a href="mailto:sportsmart@gmail.com">
+            <i className="fa-solid fa-envelope" aria-hidden="true" /> sportsmart@gmail.com
+          </a>
+          <a href="tel:+918539859375">
+            <i className="fa-solid fa-phone" aria-hidden="true" /> (+91) 8539859375
+          </a>
+        </div>
+      </footer>
     </div>
-  
-    </div>
-  )
+  );
 }
 
-export default Return
+export default Return;

@@ -1,31 +1,62 @@
+/* =========================================================
+   Subscribe — themed newsletter band
+   ========================================================= */
+
 .subscribe-section {
   width: 100%;
-  padding: 60px 20px;
-  background-color: #f5f5f5;
+  padding: var(--s-8) var(--s-4);
+  background: var(--highlight);
+  color: var(--ink);
   display: flex;
   justify-content: center;
 }
 
 .subscribe-container {
-  max-width: 600px;
   width: 100%;
+  max-width: 640px;
   text-align: center;
 }
 
+/* ---------- Header ---------- */
+.subscribe-header {
+  margin-bottom: var(--s-5);
+}
+
+.subscribe-kicker {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: var(--s-3);
+  background: var(--ink);
+  color: var(--highlight);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
 
 .subscribe-title {
-  font-size: 28px;
-  font-weight: 600;
-  margin-bottom: 10px;
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1;
 }
-
 
 .subscribe-subtitle {
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 25px;
+  margin: 0 auto;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
+/* ---------- Form ---------- */
 .subscribe-form {
   width: 100%;
 }
@@ -33,44 +64,121 @@
 .subscribe-input-box {
   display: flex;
   width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 30px;
-  overflow: hidden;
-  background: #fff;
+  padding: 6px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  gap: var(--s-2);
+  transition: border-color var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease);
 }
 
+.subscribe-input-box:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.22);
+}
 
 .subscribe-input-box input {
   flex: 1;
-  padding: 12px 15px;
+  min-width: 0;
+  padding: var(--s-3) var(--s-4);
+  background: transparent;
   border: none;
   outline: none;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--ink);
 }
 
-.subscribe-input-box button {
-  padding: 12px 20px;
-  border: none;
-  background-color: black;
-  color: white;
-  cursor: pointer;
-  transition: 0.3s ease;
+.subscribe-input-box input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
 }
 
-.subscribe-input-box button:hover {
-  background-color: #333;
+/* Button reuses the global .btn — only override size for inline fit */
+.subscribe-btn {
+  height: 48px;
+  padding: 0 var(--s-5);
+  flex-shrink: 0;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
 }
+
+.subscribe-btn i {
+  font-size: 12px;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.subscribe-btn:hover:not(:disabled) i {
+  transform: translateX(3px);
+}
+
+.subscribe-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- Privacy note ---------- */
+.subscribe-privacy {
+  margin: var(--s-3) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  letter-spacing: 0.3px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
 @media (max-width: 600px) {
+  .subscribe-section {
+    padding: var(--s-7) var(--s-3);
+  }
+
+  .subscribe-title {
+    font-size: var(--fs-lg);
+    letter-spacing: 0.5px;
+  }
+
+  .subscribe-subtitle {
+    font-size: var(--fs-sm);
+  }
+
+  /* Stack input above button */
   .subscribe-input-box {
     flex-direction: column;
-    border-radius: 10px;
+    padding: var(--s-2);
   }
 
   .subscribe-input-box input {
     width: 100%;
+    text-align: center;
+    padding: var(--s-3);
   }
 
-  .subscribe-input-box button {
+  .subscribe-btn {
     width: 100%;
+    height: 46px;
+  }
+}
+
+@media (max-width: 360px) {
+  .subscribe-section {
+    padding: var(--s-6) var(--s-2);
+  }
+
+  .subscribe-kicker {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .subscribe-title {
+    font-size: var(--fs-base);
+  }
+
+  .subscribe-privacy {
+    font-size: 10px;
   }
 }

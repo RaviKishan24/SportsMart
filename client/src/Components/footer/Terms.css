@@ -1,0 +1,58 @@
+.tm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px 24px;
+  background: var(--surface);
+  border: 1px solid rgba(27, 27, 31, 0.1);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+.tm-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(27, 27, 31, 0.1); }
+
+.tm-card-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: var(--brand);
+  opacity: 0.85;
+}
+
+.tm-card-title {
+  font-size: clamp(18px, 17px + 0.4vw, 22px);
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.tm-card-body {
+  margin: 0;
+  font-size: clamp(15px, 14px + 0.25vw, 16px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.tm-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(27, 27, 31, 0.1);
+  text-align: center;
+}
+.tm-footer p { margin: 0; font-size: clamp(14px, 13px + 0.2vw, 15px); color: var(--muted); }
+.tm-footer a { color: var(--brand); font-weight: 700; }
+.tm-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .tm-grid { grid-template-columns: 1fr; }
+  .tm-card { padding: 22px 20px 20px; }
+  .tm-card-num { font-size: 30px; }
+  .tm-footer { margin-top: 32px; }
+}

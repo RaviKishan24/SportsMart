@@ -1,98 +1,174 @@
-import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from "react-router-dom"
-import './Login.css'
-import { useDispatch, useSelector } from 'react-redux';
-import { LoginAction } from '../redux/actions/user';
-import { toast } from 'sonner';
-import { RESET_USER_FLAGS } from '../redux/constants/user';
-import { FaSpinner } from 'react-icons/fa'
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { LoginAction } from "../redux/actions/user";
+import { RESET_USER_FLAGS } from "../redux/constants/user";
+import { toast } from "sonner";
+import { FaSpinner } from "react-icons/fa";
+import "./Login.css";
 
 function Login() {
-  const [showpassword, setShowpassword] = useState(false);
-  const handleshowpassword = () => {
-    setShowpassword((prevState) => !prevState)
-  }
-  const isLoading = useSelector((store) => store.userGS.isLoading)
-  const success = useSelector((store) => store.userGS.success)
-  const failure = useSelector((store) => store.userGS.failure)
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
 
-  const handlesubmit = async (e) => {
+  const isLoading = useSelector((s) => s.userGS.isLoading);
+  const success = useSelector((s) => s.userGS.success);
+  const failure = useSelector((s) => s.userGS.failure);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(LoginAction({ email, password }, navigate))
+    dispatch(LoginAction({ email, password }, navigate));
+  };
 
-  }
   useEffect(() => {
     if (success === "Login Successfull") {
-      toast.success('Login Successfully')
-      dispatch({ type: RESET_USER_FLAGS })
+      toast.success("Login Successfully");
+      dispatch({ type: RESET_USER_FLAGS });
     }
     if (failure) {
-      toast.error(failure)
-      dispatch({ type: RESET_USER_FLAGS })
+      toast.error(failure);
+      dispatch({ type: RESET_USER_FLAGS });
     }
-  }, [success, failure, dispatch, toast])
+  }, [success, failure, dispatch]);
 
   useEffect(() => {
     return () => {
-      dispatch({ type: RESET_USER_FLAGS })
-    }
-  }, [dispatch])
+      dispatch({ type: RESET_USER_FLAGS });
+    };
+  }, [dispatch]);
+
   return (
+    <section className="auth-page">
+      <div className="auth-card">
+        <header className="auth-header">
+          <span className="auth-kicker">Sign in</span>
+          <h1 className="auth-title">Welcome Back</h1>
+          <p className="auth-subtitle">
+            Let's get you back in the game.
+          </p>
+        </header>
 
-    <div className='register-main'>
-      <div className='container login-form '> 
-        <h2 className='text-center'>Login</h2>
-        <h1 className='text-center'>Welcome Back</h1>
-        <form onSubmit={handlesubmit} >
-          <div className="  form-item  align-items-center">
-            <label htmlFor="formGroupExampleInput" className="lable-logos"><i className="fa fa-envelope"></i></label>
-            <input type="email" className="form-control" id="formGroupExampleInput" placeholder="Enter Your Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </div>
-          <div className="  form-item  align-items-center   ">
-            <label htmlFor="password" className="lable-logos "><i className="fa fa-lock"></i></label>
-            <input type={showpassword ? "text" : "password"} id="password" className="form-control" autoComplete='username' placeholder='Enter password' value={password} onChange={(e) => setPassword(e.target.value)} />
+        <form onSubmit={handleSubmit} className="auth-form" noValidate>
+          {/* Email */}
+          <div className="auth-field">
+            <label htmlFor="login-email" className="auth-label">
+              Email
+            </label>
+            <div className="auth-input-wrap">
+              <i className="fa-solid fa-envelope auth-input-icon" aria-hidden="true" />
+              <input
+                id="login-email"
+                type="email"
+                className="auth-input"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+                disabled={isLoading}
+              />
+            </div>
           </div>
 
-          <div className="d-flex justify-content-end">
-            <Link className="fw-medium text-dark cursor-pointer" to="/changepassword" >Forgotten your password?</Link>
+          {/* Password */}
+          <div className="auth-field">
+            <div className="auth-field-row">
+              <label htmlFor="login-password" className="auth-label">
+                Password
+              </label>
+              <Link to="/changepassword" className="auth-link-sm">
+                Forgot?
+              </Link>
+            </div>
+            <div className="auth-input-wrap">
+              <i className="fa-solid fa-lock auth-input-icon" aria-hidden="true" />
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                className="auth-input auth-input--with-eye"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                required
+                disabled={isLoading}
+              />
+              <button
+                type="button"
+                className="auth-eye"
+                onClick={() => setShowPassword((p) => !p)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                tabIndex={-1}
+              >
+                <i
+                  className={`fa-solid ${
+                    showPassword ? "fa-eye-slash" : "fa-eye"
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
           </div>
 
-         
-          <div className="show-password mx-2">
-            <input type="checkbox" id='Password' checked={showpassword} onChange={handleshowpassword} />
-            <label htmlFor="Password">Show Password</label>
-          </div>
-      
-          <button className='btn-signup  mt-3' type='submit' disabled={isLoading} >  {isLoading ? <FaSpinner className="spin-loader" /> : "Login"}</button>
+          {/* Submit */}
+          <button
+            type="submit"
+            className="btn auth-submit"
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <FaSpinner className="spin-loader" />
+                <span>Signing in…</span>
+              </>
+            ) : (
+              <>
+                <span>Sign in</span>
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </>
+            )}
+          </button>
         </form>
-        <div className=' text-secondary mt-2 text-center '>
+
+        {/* Divider */}
+        <div className="auth-divider">
+          <span>or continue with</span>
+        </div>
+
+        {/* Social sign-in */}
+        <div className="auth-socials">
+          <button
+            type="button"
+            className="auth-social auth-social--google"
+            onClick={() => toast.info("Google sign-in coming soon")}
+          >
+            <i className="fa-brands fa-google" aria-hidden="true" />
+            <span>Google</span>
+          </button>
+          <button
+            type="button"
+            className="auth-social auth-social--facebook"
+            onClick={() => toast.info("Facebook sign-in coming soon")}
+          >
+            <i className="fa-brands fa-facebook" aria-hidden="true" />
+            <span>Facebook</span>
+          </button>
+        </div>
+
+        {/* Register CTA */}
+        <p className="auth-footer">
           Don't have an account?
-          <Link to="/Register" className='fw-medimum   mx-2 text-decoration-underline text-danger-emphasis'>Register</Link>
-        </div>
-        <div>
-          <p className='text-center'>or SignUp via</p>
-          <div className='d-flex gap-3'>
-            <button className='orsignup google-btn d-flex align-items-center justify-content-center gap-2 border '>
-              <i className="fa-brands fa-google " />
-              <p className='mb-0'>Google</p>
-            </button>
-            <button className='orsignup facebook-btn d-flex align-items-center justify-content-center gap-2 border '>
-              <i className='fa-brands fa-facebook' />
-              <p className='mb-0'>facebook</p>
-            </button>
-          </div>
-        </div>
+          <Link to="/Register" className="auth-link">
+            Create one
+          </Link>
+        </p>
       </div>
-    </div>
-
-
-  )
+    </section>
+  );
 }
 
-export default Login
-
+export default Login;

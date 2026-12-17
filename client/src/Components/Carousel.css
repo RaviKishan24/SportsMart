@@ -1,62 +1,77 @@
-
 .crousle {
   width: 100%;
-  box-sizing: border-box;
+  background: var(--bg);
 }
 
 .crousle .swiper {
   width: 100%;
+  padding-bottom: 36px;
 }
 
+.slide-link {
+  display: block;
+}
 
+.crousle picture,
 .crousle img {
   width: 100%;
-  height: auto;              
-  aspect-ratio: 4 / 3;      
-  object-fit: cover;
-  border-radius: 10px;
+  height: auto;
+}
+
+.crousle picture {
   display: block;
 }
 
 .crousle .swiper-button-next,
 .crousle .swiper-button-prev {
-  width: 28px;
-  height: 28px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  margin-top: -42px;
+  background: var(--ink);
+  color: var(--brand);
+  border-radius: var(--radius);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.crousle .swiper-button-prev { left: var(--s-4); }
+.crousle .swiper-button-next { right: var(--s-4); }
+
+.crousle .swiper-button-next:hover,
+.crousle .swiper-button-prev:hover {
+  background: var(--brand);
+  color: var(--ink);
 }
 
 .crousle .swiper-button-next::after,
 .crousle .swiper-button-prev::after {
-  font-size: 12px;
+  font-size: 18px;
+  font-weight: 800;
 }
 
-@media (min-width: 768px) {
-  .crousle {
-    padding: 12px 24px;
-  }
-  .crousle img {
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-  }
+.crousle .swiper-pagination { bottom: 10px; }
+
+.crousle .swiper-pagination-bullet {
+  width: 28px;
+  height: 5px;
+  margin: 0 4px !important;
+  border-radius: 0;
+  background: var(--ink);
+  opacity: 0.25;
+  transition: opacity var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.crousle .swiper-pagination-bullet-active {
+  background: var(--brand);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .crousle .swiper { padding-bottom: 32px; }
   .crousle .swiper-button-next,
-  .crousle .swiper-button-prev {
-    width: 44px;
-    height: 44px;
-  }
-  .crousle .swiper-button-next::after,
-  .crousle .swiper-button-prev::after {
-    font-size: 18px;
-  }
+  .crousle .swiper-button-prev { display: none; }
+  .crousle .swiper-pagination-bullet { width: 22px; }
 }
 
-@media (min-width: 1024px) {
-  .crousle {
-    padding: 16px 40px;
-  }
-  .crousle img {
-    aspect-ratio: 16 / 9;
-    height: 350px;      
-  }
+@media (min-width: 1700px) {
+  .crousle { max-width: 1920px; margin: 0 auto; }
 }

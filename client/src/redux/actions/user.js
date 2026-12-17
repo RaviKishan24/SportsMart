@@ -53,6 +53,10 @@ export const otpVerifiactionAction = (formData, navigate) => async (dispatch) =>
             dispatch({ type: OTP_VERIFICATION_SUCCESS, payload: response.data.data });
             navigate("/Login")
             toast.success('OTP verification Successfull');
+            localStorage.clear('email');
+            localStorage.clear('otpExpirationTime');
+
+
 
         }
         else {

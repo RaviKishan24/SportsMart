@@ -4,14 +4,11 @@ import { useLocation } from 'react-router'
 
 function ScrollToTop() {
 
-    const {pathName}=useLocation();
+   const { pathname } = useLocation();
 
-    useEffect(()=>{
-        window.scrollTo({
-            top:0,
-            behavior:"instant",  //or "smooth" if you want animation
-        },[pathName])
-    })
+useEffect(() => {
+  window.scrollTo({ top: 0, behavior: "instant" });
+}, [pathname]);
   return null;
 }
 

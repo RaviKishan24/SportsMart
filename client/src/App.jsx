@@ -1,139 +1,143 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
-import { useEffect } from 'react'
-import { Toaster } from 'sonner'
-import { getUserAction } from './redux/actions/user'
-import { getAdminAction } from "./redux/actions/admin"
-import './App.css'
-import PrivateRoute from './Components/PrivateRoute'
-import Layout from "./Components/Layout"
+// src/App.jsx
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { useEffect, useState } from "react";
+import { Toaster } from "sonner";
+import { getUserAction } from "./redux/actions/user";
+import { getAdminAction } from "./redux/actions/admin";
+import PageLoader from "./Components/PageLoader";
+import "./App.css";
+import PrivateRoute from "./Components/PrivateRoute";
+import Layout from "./Components/Layout";
+import api from "./config/axiosConfig";
 
 
+import Home from "./Components/Home";
+import Register from "./Components/Register";
+import OtpVerification from "./Components/OtpVerification";
+import Cart from "./Components/Cart";
+import Login from "./Components/Login";
+import ProductDetails from "./Components/ProductDetails";
+import ProductList from "./Components/ProductList";
 
-import Home from './Components/Home'
-import Register from './Components/Register'
-import OtpVerification from './Components/OtpVerification'
-import Cart from './Components/Cart'
-import Login from './Components/Login'
-import ProductDetails from './Components/ProductDetails'
-import ProductList from './Components/ProductList'
+import Account from "./Components/User/Account";
+import Upload from "./Components/Upload";
 
-import Account from './Components/User/Account'
-import Upload from './Components/Upload'
+import Setting from "./Components/Admin/Setting";
+import Customers from "./Components/Admin/Customers";
+import Products from "./Components/Admin/Products";
+import AdminNavbar from "./Components/Admin/AdminNavbar";
+import AdminHome from "./Components/Admin/AdminHome";
+import PlaceOrder from "./Components/User/PlaceOrder";
+import Passwordchange from "./Components/User/Passwordchange";
+import AllCategories from "./Components/AllCategories";
 
+// ---- 5 individual legal / company pages ----
+import Privacy from "./Components/footer/Privacy";
+import Terms from "./Components/footer/Terms";
+import Return from "./Components/footer/Return";
+import Shipping from "./Components/footer/Shipping";
+import Story from "./Components/footer/Story";
 
+// ---- CategoryRouter handles the 7 brand + sport pages ----
+import CategoryRouter from "./Components/footer/CategoryRouter";
 
-import Setting from './Components/Admin/Setting'
-import Customers from './Components/Admin/Customers'
-import Products from './Components/Admin/Products'
-import AdminNavbar from './Components/Admin/AdminNavbar'
-import AdminHome from './Components/Admin/AdminHome'
-import PlaceOrder from './Components/User/PlaceOrder'
-import Passwordchange from "./Components/User/Passwordchange"
-import Story from './Components/footer/Story'
-import Terms from './Components/footer/Terms'
-import Privacy from './Components/footer/Privacy'
-import Return from './Components/footer/Return'
-import Shipping from './Components/footer/Shipping'
-import Pumas from './Components/footer/Pumas'
-import Addidas from './Components/footer/Addidas'
-import Nike from './Components/footer/Nike'
-import Cricket from './Components/footer/Criket'
-import Archery from './Components/footer/Archery'
-import Tennis from './Components/footer/Tennis'
-import Foot from './Components/footer/Foot'
-import AllCategories from './Components/AllCategories'
-
-const router = createBrowserRouter(
-  [{
-    path: "/", element: <Layout />, children: [
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
       { path: "/product/:productid", element: <ProductDetails /> },
-      { path: '/', element: <Home /> },
+      { path: "/", element: <Home /> },
       { path: "/Login", element: <Login /> },
 
       { path: "/Register", element: <Register /> },
       { path: "/otp-verification", element: <OtpVerification /> },
       { path: "/cart", element: <Cart /> },
-      { path: "/placeOrder", element: <PlaceOrder></PlaceOrder> },
+      { path: "/placeOrder", element: <PlaceOrder /> },
       { path: "/category/:category", element: <ProductList /> },
-      
-    
 
-      { path: '/Account', element: <Account /> },
-  
-      { path: '/upload', element: <Upload /> },
-      { path: '/changepassword', element: <Passwordchange /> },
-      { path: '/our-story', element: <Story></Story> },
-      { path: '/term', element: <Terms></Terms> },
-      { path: '/privacy', element: <Privacy></Privacy> },
-      { path: '/return', element: <Return></Return> },
-      { path: '/shipping', element: <Shipping></Shipping> },
-      { path: '/pumas', element: <Pumas></Pumas> },
-      { path: '/addidas', element: <Addidas></Addidas> },
-      { path: '/nike', element: <Nike></Nike> },
-      { path: '/criket', element: <Cricket></Cricket> },
-      { path: '/foot', element: <Foot></Foot> },
-      { path: '/archery', element: <Archery></Archery> },
-      { path: '/tennis', element: <Tennis></Tennis> },
-      { path: '/all-categories',element:<AllCategories/> }
+      { path: "/Account", element: <Account /> },
 
-    ]
+      { path: "/upload", element: <Upload /> },
+      { path: "/changepassword", element: <Passwordchange /> },
+
+      // ---- Legal / Company pages (individual components) ----
+      { path: "/our-story", element: <Story /> },
+      { path: "/term", element: <Terms /> },
+      { path: "/privacy", element: <Privacy /> },
+      { path: "/return", element: <Return /> },
+      { path: "/shipping", element: <Shipping /> },
+
+      // ---- Brands + Sports (CategoryRouter handles all 7) ----
+      { path: "/pumas", element: <CategoryRouter /> },
+      { path: "/addidas", element: <CategoryRouter /> },
+      { path: "/nike", element: <CategoryRouter /> },
+      { path: "/criket", element: <CategoryRouter /> },
+      { path: "/foot", element: <CategoryRouter /> },
+      { path: "/archery", element: <CategoryRouter /> },
+      { path: "/tennis", element: <CategoryRouter /> },
+
+      { path: "/all-categories", element: <AllCategories /> },
+    ],
   },
   {
-    path: "/admin", element: <PrivateRoute role={['admin']} />,  
+    path: "/admin",
+    element: <PrivateRoute role={["admin"]} />,
     children: [
       { path: "", element: <AdminNavbar /> },
       { path: "home", element: <AdminHome /> },
       { path: "setting", element: <Setting /> },
       { path: "customers", element: <Customers /> },
       { path: "products", element: <Products /> },
-    ]
-  }
+    ],
+  },
+]);
 
-  ])
-function  App() {
+
+function App() {
   const dispatch = useDispatch();
+  const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
     const checkAuthentication = async () => {
       try {
-        const userRes = await fetch("https://sportsmart-ag6m.onrender.com/api/check-auth", {
-          method: "GET",
-          credentials: "include",
-        });
-        const userData = await userRes.json();
-
-        if (userData.isAuthenticated) {
-          dispatch(getUserAction());
+        // 1. Try user session
+        const userRes = await api.get("/api/check-auth");
+        if (userRes.data?.isAuthenticated) {
+          await dispatch(getUserAction());
           localStorage.setItem("role", "user");
           return;
         }
 
-        const adminRes = await fetch("https://sportsmart-ag6m.onrender.com/adminApi/check-auth", {
-          method: "GET",
-          credentials: "include",
-        });
-        const adminData = await adminRes.json();
-
-        if (adminData.isAuthenticated) {
-          dispatch(getAdminAction());
+        // 2. Try admin session
+        const adminRes = await api.get("/adminApi/check-auth");
+        if (adminRes.data?.isAuthenticated) {
+          await dispatch(getAdminAction());
           localStorage.setItem("role", "admin");
+          return;
         }
+
+        // 3. No session
+        localStorage.removeItem("role");
       } catch (error) {
-        console.error("Error checking auth status:", error);
+        console.error("Auth check failed:", error);
+        localStorage.removeItem("role");
+      } finally {
+        setAuthChecked(true);
       }
     };
     checkAuthentication();
   }, [dispatch]);
 
-
+if (!authChecked) return <PageLoader label="SportsMart" />;
 
   return (
     <>
-      <Toaster position='top-right' richColors />
+      <Toaster position="top-right" richColors />
       <RouterProvider router={router} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

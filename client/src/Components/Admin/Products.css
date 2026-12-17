@@ -58,12 +58,7 @@
     transition: border-color 0.15s ease-in-out;
   }
   
-  input:focus,
-  select:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 1px var(--primary-color);
-  }
+  
   
   input:invalid {
     border-color: var(--error-color);
